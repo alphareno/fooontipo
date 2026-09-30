@@ -7,6 +7,8 @@
   <title>Fooontipo | Preview Custom Fonts Instantly</title>
   <meta name="description"
     content="Fooontipo — Upload and preview custom fonts in real-time. Support for TTF, OTF, WOFF, and WOFF2 formats. Zero server, zero refresh.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#212121">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
   <link rel="stylesheet" href="style.css">
@@ -98,6 +100,24 @@
           <span class="control-value" id="letterSpacingValue">0px</span>
         </div>
       </div>
+
+      <!-- Color Picker (Phase 1) -->
+      <div class="control-group">
+        <label class="control-label">
+          <span class="material-icons-outlined">palette</span>
+          Colors
+        </label>
+        <div class="color-row">
+          <div class="color-input">
+            <input type="color" id="textColor" value="#212121">
+            <span>Text</span>
+          </div>
+          <div class="color-input">
+            <input type="color" id="bgColor" value="#ffffff">
+            <span>Background</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Sample Presets -->
@@ -131,6 +151,19 @@
         <span class="material-icons-outlined">visibility</span>
         <span class="section-title">Preview</span>
         <div class="preview-actions">
+          <!-- Viewport Switcher (Phase 1) -->
+          <div class="viewport-switcher">
+            <button class="btn btn-icon viewport-btn active" data-viewport="desktop" title="Desktop">
+              <span class="material-icons-outlined">desktop_windows</span>
+            </button>
+            <button class="btn btn-icon viewport-btn" data-viewport="tablet" title="Tablet (768px)">
+              <span class="material-icons-outlined">tablet</span>
+            </button>
+            <button class="btn btn-icon viewport-btn" data-viewport="mobile" title="Mobile (375px)">
+              <span class="material-icons-outlined">smartphone</span>
+            </button>
+          </div>
+          <div class="actions-divider"></div>
           <button class="btn btn-icon" id="toggleDark" title="Toggle dark preview">
             <span class="material-icons-outlined">dark_mode</span>
           </button>
@@ -146,7 +179,7 @@
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 
 </html>
